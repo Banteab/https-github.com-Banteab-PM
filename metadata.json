@@ -1,0 +1,8 @@
+{
+  "name": "Autonomous PM",
+  "description": "A world-class autonomous engineering workspace featuring multi-agent orchestration (Architect, Coder, Reviewer), real-time Firestore synchronization, Bento-grid observability, and AI-driven simulation sandboxes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

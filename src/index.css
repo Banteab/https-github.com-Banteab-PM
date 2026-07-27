@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-mission-bg: #050505;
+  --color-mission-surface: #0a0a0a;
+  --color-mission-border: #1a1a1a;
+  --color-mission-accent: #3b82f6;
+  --color-mission-danger: #ef4444;
+  --color-mission-warning: #f59e0b;
+  --color-mission-success: #10b981;
+}
+
+@layer base {
+  body {
+    @apply bg-mission-bg text-zinc-400 font-sans antialiased selection:bg-mission-accent/30;
+  }
+  
+  code, pre {
+    @apply font-mono;
+  }
+}
+
+@layer components {
+  .mission-card {
+    @apply bg-mission-surface border border-mission-border rounded-lg overflow-hidden;
+  }
+  
+  .mission-panel-header {
+    @apply bg-zinc-900/50 px-4 py-2 border-b border-mission-border text-[10px] font-bold uppercase tracking-widest text-zinc-500 flex items-center justify-between;
+  }
+  
+  .mission-stats-grid {
+    @apply grid grid-cols-2 md:grid-cols-4 gap-px bg-mission-border border-b border-mission-border;
+  }
+  
+  .mission-stat-item {
+    @apply bg-mission-surface p-4 flex flex-col gap-1;
+  }
+
+  .status-pulse {
+    @apply w-2 h-2 rounded-full;
+  }
+  
+  .status-pulse-active {
+    @apply bg-mission-success shadow-[0_0_8px_rgba(16,185,129,0.5)] animate-pulse;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-mission-bg;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-mission-border rounded-full hover:bg-zinc-700;
+}

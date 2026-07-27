@@ -1,0 +1,175 @@
+{
+  "entities": {
+    "Organization": {
+      "title": "Organization",
+      "description": "Enterprise tenant container",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "pro", "enterprise"] },
+        "stripeCustomerId": { "type": "string" },
+        "subscriptionStatus": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId"]
+    },
+    "Membership": {
+      "title": "Membership",
+      "description": "User relation to organization",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin", "member"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "organizationId", "role"]
+    },
+    "User": {
+      "title": "User",
+      "description": "System user profiles",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "avatarUrl": { "type": "string" },
+        "githubId": { "type": "string" },
+        "onboarded": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Core software project being managed",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "workspaceId": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "repoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "organizationId"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Individual work items",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string" },
+        "priority": { "type": "string" },
+        "estimatedHours": { "type": "number" },
+        "scopeStatus": { "type": "string" },
+        "confidenceScore": { "type": "number" },
+        "organizationId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "organizationId"]
+    },
+    "AgentActivity": {
+      "title": "Agent Activity",
+      "description": "Logs of agent actions and observations",
+      "type": "object",
+      "properties": {
+        "nodeName": { "type": "string" },
+        "action": { "type": "string" },
+        "type": { "type": "string", "enum": ["architect", "coder", "review", "security", "performance", "system"] },
+        "organizationId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nodeName", "action", "type", "organizationId"]
+    },
+    "Decision": {
+      "title": "Decision",
+      "description": "Architectural or engineering decisions proposed by agents",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "impact": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "status": { "type": "string", "enum": ["proposed", "accepted", "rejected", "implemented"] },
+        "description": { "type": "string" },
+        "reasoning": { "type": "string" },
+        "organizationId": { "type": "string" },
+        "projectId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "impact", "status", "organizationId", "projectId"]
+    },
+    "RepoIntelligence": {
+      "title": "Repo Intelligence",
+      "description": "Deterministic analysis of repository structure and ownership",
+      "type": "object",
+      "properties": {
+        "projectId": { "type": "string" },
+        "modules": { "type": "array" },
+        "ownership": { "type": "object" },
+        "fileTree": { "type": "string" },
+        "lastScannedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["projectId"]
+    },
+    "Integration": {
+      "title": "Integration",
+      "description": "External service connections",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["github", "telegram", "slack", "jira"] },
+        "installationId": { "type": "string" },
+        "botToken": { "type": "string" },
+        "webhookSecret": { "type": "string" },
+        "status": { "type": "string" },
+        "organizationId": { "type": "string" }
+      },
+      "required": ["type", "organizationId"]
+    }
+  },
+  "firestore": {
+    "/organizations/{orgId}": {
+      "schema": "Organization",
+      "description": "Tenant data"
+    },
+    "/memberships/{membershipId}": {
+      "schema": "Membership",
+      "description": "User access mapping"
+    },
+    "/organizations/{orgId}/integrations/{integrationId}": {
+      "schema": "Integration",
+      "description": "External integration configs"
+    },
+    "/projects/{projectId}/intelligence/latest": {
+      "schema": "RepoIntelligence",
+      "description": "Cached repo metadata"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/projects/{projectId}": {
+      "schema": "Project",
+      "description": "Project metadata"
+    },
+    "/projects/{projectId}/tasks/{taskId}": {
+      "schema": "Task",
+      "description": "Project tasks"
+    },
+    "/projects/{projectId}/decisions/{decisionId}": {
+      "schema": "Decision",
+      "description": "Engineering decisions"
+    },
+    "/agent_activity/{activityId}": {
+      "schema": "AgentActivity",
+      "description": "Global activity pulse"
+    }
+  }
+}
